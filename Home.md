@@ -21,6 +21,6 @@ This step depends on the chosen repository.
 
 Save a file named express-feature.json with the content above anywhere on the filesystem and bundle it as part of your application. To use it just specify the classpath in the constructor.
 
-**_AWS S3*_*
+**_AWS S3_**
 
 Save a file named express-feature.json with the content above and upload it to any S3 bucket. To use it just provide the bucket name and the object key.
