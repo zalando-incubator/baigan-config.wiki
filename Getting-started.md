@@ -104,7 +104,7 @@ This sample JSON defines a configuration for the key `express.feature.enabled` w
 @ConfigurationServiceScan(basePackages = { "com.foo.configurations" })
 public class Application {
 
-@Bean
+    @Bean
     public ConfigurationRepository configurationRepository(RepositoryFactory factory) {
         return factory.fileSystemConfigurationRepository()
                       .fileName("configs.json")
@@ -116,6 +116,22 @@ public class Application {
 * `@ComponentScan(basePackageClasses = { BaiganSpringContext.class })` loads `BaiganSpringContext`, which, in turn, loads all the necessary Spring beans required by baigan.
 
 * `@ConfigurationServiceScan(basePackages = { "com.foo.configurations" })` scans the provided packages to check for baigan-config interfaces (explained below). Baigan uses these interfaces to parse simple JSON configurations into concrete types. In this example, baigan will scan the com.foo.configurations package to identify baigan-config interfaces.
+* You may consider enriching the repository builder with the Object mapper, In some cases you may face deserialization issues (e.g., `Cannot construct instance of `clazz` (no Creators, like default constructor, exist): cannot deserialize from Object value (no delegate- or property-based Creator)`).
+```java
+@ComponentScan(basePackageClasses = { BaiganSpringContext.class })
+@ConfigurationServiceScan(basePackages = { "com.foo.configurations" })
+public class Application {
+
+    @Bean
+    public ConfigurationRepository configurationRepository(RepositoryFactory factory, ObjectMapper objectMapper) {
+        return factory.fileSystemConfigurationRepository()
+                      .fileName("configs.json")
+                      .objectMapper(objectMapper)
+                      .build();
+    }
+
+}
+```
 
 #### Define baigan-config interface
 **ExpressFeature.java**
